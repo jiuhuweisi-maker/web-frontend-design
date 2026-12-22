@@ -26,6 +26,79 @@ Official: https://libraries.dev/
 - The official site describes React 18+ packages and says most listed npm libraries are MIT; the Image Generation effect has a `three` peer dependency. Read the exact package docs and terms.
 - Keep a strict distinction between code libraries and the site's on-device models: model licenses have separate commercial-use limits. Do not apply the npm package license to model assets.
 
+### Distortion Waves (`distortion-waves`)
+
+Official demo and tuning studio: https://libraries.dev/waves
+
+Package: https://www.npmjs.com/package/distortion-waves
+
+Source: https://github.com/Jakubantalik/Libraries.dev/tree/main/packages/distortion-waves
+
+Choose this effect when a user action should visually carry one DOM view into another from a meaningful origin—for example, a review panel opening into a receipt from its confirm button, or an avatar opening a profile card. It is a view-transition component, not a general-purpose animated background, decorative ripple, scroll effect, or replacement for a router/page transition.
+
+Pick the wave direction from the source and composition:
+
+- `vertical`: a wave rises into the view from a button near the bottom edge.
+- `horizontal`: a wave crosses the view from a tall source near the left edge.
+- `center`: a ring expands from a centered source such as an avatar or icon.
+
+The npm package metadata currently lists version `0.1.0`, MIT licensing, and `react`/`react-dom` peer dependencies of `>=18.0.0`; verify the package page and exact license again before shipping. Install only if it fits the project's React version and package manager (`npm install distortion-waves` is the npm form). The effect uses WebGL 2; where WebGL 2 is unavailable, the package falls back to a crossfade. Its default `reducedMotion="system"` also uses a crossfade when reduced motion is requested. Keep the transition decorative: state changes and essential information must work without the shader, and test it on a narrow/mobile viewport and a device with limited GPU capacity.
+
+#### State-driven React example
+
+Use the `revealed` state to switch between the initial `children` view and `revealedContent`. Point `source` at the control that starts the transition. Put that control in `overlay` so it remains live and above the wave. The example uses project-owned view markup; replace the short sections with the real screen content and adapt the styling to the project tokens.
+
+```tsx
+import { useRef, useState } from "react";
+import { DistortionWave } from "distortion-waves";
+
+export function ReviewToReceipt() {
+  const [showReceipt, setShowReceipt] = useState(false);
+  const actionRef = useRef<HTMLButtonElement>(null);
+
+  return (
+    <DistortionWave
+      type="vertical"
+      palette="ocean"
+      revealed={showReceipt}
+      source={actionRef}
+      revealedContent={
+        <section aria-labelledby="receipt-title" style={{ minHeight: 280, padding: 24, background: "#fff" }}>
+          <h2 id="receipt-title">Receipt</h2>
+          <p>Your confirmation details go here.</p>
+        </section>
+      }
+      overlay={
+        <button
+          ref={actionRef}
+          type="button"
+          aria-pressed={showReceipt}
+          onClick={() => setShowReceipt((value) => !value)}
+          style={{ position: "absolute", right: 16, bottom: 16, zIndex: 1 }}
+        >
+          {showReceipt ? "Back to review" : "Show receipt"}
+        </button>
+      }
+      style={{
+        position: "relative",
+        width: "min(100%, 620px)",
+        minHeight: 280,
+        borderRadius: 24,
+        overflow: "hidden",
+        background: "#fff",
+      }}
+    >
+      <section aria-labelledby="review-title" style={{ minHeight: 280, padding: 24, background: "#fff" }}>
+        <h2 id="review-title">Review</h2>
+        <p>Review the details before confirming.</p>
+      </section>
+    </DistortionWave>
+  );
+}
+```
+
+Changing `showReceipt` to `true` plays the wave forward; changing it back to `false` collapses it toward the source. Both views are captured before the run, so animations inside them appear still while the wave passes. Keep controls, spinners, or video that must remain live in `overlay`. Give the views an opaque background (or provide a backing layer) so the stacked screens do not show through each other. The built-in capture has limits: cross-origin images/fonts without CORS may be missing, `<iframe>`/`<object>`/`<embed>`/`<audio>` are omitted, and `<canvas>`/`<video>` are captured as their current frame. Check the package docs before relying on custom capture behavior.
+
 ## Cult UI
 
 Official: https://www.cult-ui.com/docs
@@ -66,6 +139,7 @@ Official: https://ui.aceternity.com/
 - Want many alternative effects/text/backgrounds and implementation flavors → React Bits.
 - General reusable Motion + Tailwind animation patterns → Motion Primitives.
 - Landing-page hero/marketing components → Aceternity UI.
+- A state change between two DOM views should expand from a button, edge, avatar, or icon → `distortion-waves` under Libraries.dev.
 - One small, isolated visual effect for an AI interface → Libraries.dev.
 
 If multiple entries fit, choose the one already closest to the project's stack, then add the smallest possible component. Avoid combining their default button, card, typography, and animation styles into one screen.
