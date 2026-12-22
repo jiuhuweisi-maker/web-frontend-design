@@ -23,6 +23,10 @@ skills/
 
 The skills emphasize inspecting the existing project, checking current official documentation, preserving accessibility and responsive behavior, and avoiding unverified dependencies or license assumptions.
 
+## Use
+
+Copy either folder under `skills/` (including its `SKILL.md` and `references/`) into your agent's skills directory, then invoke it by name. No build step and no dependencies.
+
 ## License
 
 Released under the MIT License. See [LICENSE](LICENSE).
