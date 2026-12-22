@@ -24,8 +24,9 @@ Use this skill to make layout decisions that are consistent, responsive, and gro
 - Use columns for page-level containers and alignment, not to force every icon, label, and control onto a grid.
 - Treat breakpoints as moments when the current composition stops working: text becomes cramped, controls lose usable size, or panes no longer fit. Do not choose breakpoints solely because a device is called a phone or tablet.
 - Use a fixed max-width for reading-heavy content; use fluid width only when the content benefits from horizontal expansion (for example, a board or wide data view).
-- Do not claim conformance to a vendor system from superficial token similarity. If exact compliance matters, check the current official documentation linked in the playbook.
+- Keep measurement units and system scopes distinct. Do not translate dp, platform layout units, CSS px, and design-token names as if they were automatically interchangeable.
+- Record disagreements or platform limitations in official sources instead of smoothing them into a false universal rule. If exact conformance matters, verify the current documentation linked in the playbook.
 
 ## System-specific guidance
 
-Read `references/system-playbook.md` when the user asks for a named system, exact token values, or a side-by-side comparison. It records the distinct strengths and non-interchangeable conventions of all six systems.
+Read `references/system-playbook.md` when the user asks for Apple HIG, Material Design 3, Fluent 2, IBM Carbon, Atlassian Design, Ant Design, exact token values, or a side-by-side comparison. The reference differentiates the five primary systems and retains Ant Design as a separate existing entry; their scales and grid math are not interchangeable.
